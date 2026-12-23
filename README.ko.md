@@ -101,6 +101,8 @@ Check the files locally. Equal counts can hide different edits.
 
 파일 내용이 같은데도 커밋이 달라지는 경우가 궁금하면 빈 폴더에서 [try_review.py](scripts/try_review.py)를 돌려 보세요. 임시 저장소를 만들어 결과를 보여 주고 지워요.
 
+**Windows에서는 `Script example, staged modes: 100755 100644`가 마지막 줄이면 정상이에요.** 파일 내용은 같아도 Git에 기록한 실행 권한이 달라요. macOS와 Linux에서는 두 파일을 직접 실행해 봐요. 한쪽은 `ready`, 다른 쪽은 `Permission denied`가 나와요. [CodeVibe 팀이 Windows Server 2025에서 확인한 결과](https://github.com/openai/codex/discussions/69423#discussioncomment-20669077)도 볼 수 있어요.
+
 ## 한 프로젝트에서 둘 다 쓰기
 
 - **규칙** `AGENTS.md`에 모으세요. Codex가 읽고, Claude Code 2.1.277부터는 프로젝트에 `CLAUDE.md`가 없으면 이 파일을 읽어요. 두 파일이 다 있으면 `CLAUDE.md`에 `@AGENTS.md` 한 줄만 두세요. 그러면 고칠 파일이 하나예요. 시작용 파일은 [templates](templates)에 있어요.

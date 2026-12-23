@@ -101,6 +101,8 @@ It calls Git on your computer and prints no file names, contents, paths or branc
 
 Want to see how matching files can still produce two different commits? Run [try_review.py](scripts/try_review.py) in an empty folder. It builds a throwaway repository, prints the result and deletes it.
 
+**On Windows, the last line is `Script example, staged modes: 100755 100644`.** That's a successful run. Git recorded two different executable flags for the same file contents. On macOS and Linux the demo also tries to run the staged copies. One prints `ready` and the other gets `Permission denied`. [See the Windows Server 2025 run from CodeVibe](https://github.com/openai/codex/discussions/69423#discussioncomment-20669077).
+
 ## Using both on one project
 
 - **Rules** Keep them in `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If you have both files, put `@AGENTS.md` in `CLAUDE.md` so there's one copy to edit. Starters for both are in [templates](templates).
