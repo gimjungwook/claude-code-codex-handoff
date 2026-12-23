@@ -1,6 +1,6 @@
 # Move work between Claude Code and Codex
 
-Import commands, two prompts, fill-in templates and a small script that checks whether the next agent really has your changes. Use it when you switch from Claude Code to Codex, go the other way, or run both on one project.
+Import commands, handoff prompts, fill-in templates and a small script that checks whether the next agent really has your changes. Use it when you switch from Claude Code to Codex, go the other way, or run both on one project.
 
 [한국어](README.ko.md) · MIT license · No account or API key needed
 
@@ -10,6 +10,7 @@ Import commands, two prompts, fill-in templates and a small script that checks w
 | --- | --- |
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
@@ -62,6 +63,22 @@ Read AGENTS.md and HANDOFF.md, then look at the current branch. Don't edit anyth
 
 We ran both prompts in both directions on a small sample project on December 23, 2026. The next agent named the missing test before it edited anything.
 
+## When an agent hits its limit
+
+Claude Code counts toward your Claude limit and Codex toward your ChatGPT limit, so the other one can usually take over. Stay in the same folder. Your uncommitted changes are there.
+
+1. Open the old session and copy the last few messages. `claude --resume` and `codex resume` list your past sessions.
+2. Start the other agent in that folder. Send the prompt below with the copied messages under it.
+3. Correct its summary, then let it work.
+
+```text
+My other coding agent hit its usage limit. Below is the end of that session. Don't edit anything yet. Compare it with the current branch and the uncommitted changes, then tell me the goal, what we agreed and why, what's half finished and the next step. If the session and the files disagree, show me both. Ask me about anything important that seems to be missing.
+```
+
+We staged this on December 23, 2026. The session we pasted said a test had been added, and it hadn't. Codex with GPT-6.2 Sol and Claude Code with Claude Opus 5.6 both pointed that out before editing anything.
+
+Got a few minutes before the limit? [Prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) writes a better note while the agent still remembers.
+
 ## Check that your changes arrived
 
 A fresh worktree can be clean, show the right commit and still be missing the fix. Uncommitted work stays in the folder where you made it.
@@ -108,7 +125,7 @@ I'm building [Memolyn](https://memolyn.ai/integrations/claude-code) for that par
 
 Read on December 23, 2026. Commands change, so check the originals if something looks different.
 
-- OpenAI, [Import](https://learn.chatgpt.com/docs/import) and [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- Anthropic, [Claude Code commands](https://code.claude.com/docs/en/commands) and [memory](https://code.claude.com/docs/en/memory)
+- OpenAI, [Import](https://learn.chatgpt.com/docs/import), [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [shared usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits)
+- Anthropic, [Claude Code commands](https://code.claude.com/docs/en/commands), [memory](https://code.claude.com/docs/en/memory) and [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
 
 Thanks to [hendryyeh and others](https://github.com/openai/codex/discussions/69423) for the staged file and permission cases, and for running the script on Debian 12. Found a case it misses? Open an issue.
