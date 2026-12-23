@@ -1,0 +1,114 @@
+# Claude Code와 Codex 사이에서 작업 옮기기
+
+가져오기 명령어, 프롬프트 두 개, 채워 쓰는 양식, 그리고 다음 에이전트에게 변경 사항이 정말 넘어갔는지 확인하는 작은 스크립트예요. Claude Code에서 Codex로 옮길 때, 반대로 옮길 때, 한 프로젝트에서 둘을 함께 쓸 때 쓰세요.
+
+[English](README.md) · MIT 라이선스 · 계정이나 API 키가 필요 없어요
+
+## 내 상황 고르기
+
+| 하려는 일 | 쓸 것 |
+| --- | --- |
+| Claude Code에서 Codex로 옮기기 | [Codex의 `/import`](#claude-code에서-codex로), 그다음 [프롬프트 1](#1-떠나는-에이전트에게-인계-메모를-부탁하기) |
+| Codex에서 Claude Code로 옮기기 | [`claude import codex`](#codex에서-claude-code로), 그다음 [프롬프트 1](#1-떠나는-에이전트에게-인계-메모를-부탁하기) |
+| 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
+| 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
+| 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
+
+## Claude Code에서 Codex로
+
+1. 프로젝트 폴더에서 Codex를 열어요.
+2. `/import`를 입력하고 **Claude Code**를 골라요.
+3. 가져올 설정, 프로젝트 파일, 최근 대화를 골라요.
+
+지침, 스킬, 훅, MCP 서버, 프로젝트 메모리, 최근 30일 대화가 넘어와요. Claude Code 설정은 그대로 남아요. ChatGPT 데스크톱 앱에서는 **설정 → 가져오기**에 있어요.
+
+Codex에게 진짜 일을 맡기기 전에 확인하세요.
+
+- **AGENTS.md** 지침 파일을 합쳐 32KiB가 되면, 한도를 늘리지 않는 한 Codex는 그 뒤 파일을 더 읽지 않아요. 긴 파일은 줄이거나 폴더별로 나누세요.
+- **MCP 서버와 플러그인** 다시 로그인해야 할 수 있어요.
+- **훅** 다르게 동작할 수 있으니 한 번씩 돌려 보세요.
+- **프로젝트 메모리** Codex의 메모리는 기본으로 꺼져 있어요. 데스크톱 앱의 설정 → 개인 맞춤 설정에서 켜세요.
+
+## Codex에서 Claude Code로
+
+```sh
+claude import codex --dry-run   # 찾은 것만 보여 주고 아무것도 쓰지 않아요
+claude import codex             # 가져올 것을 골라요
+```
+
+Claude Code 2.1.213 이상이 필요해요. 지침, MCP 서버, 스킬, 명령어, 서브에이전트를 가져와요. 대화는 Codex에 남으니 떠나기 전에 프롬프트 1을 보내세요. 가져온 뒤에는 `/mcp`로 서버를 하나씩 확인하고, 로그인하라고 하면 로그인하세요.
+
+## 가져오기로 넘어오지 않는 것
+
+가져오기는 파일을 옮겨요. 어떤 의견에 동의했는지, 무엇을 해 보고 버렸는지, 무엇이 반쯤 남았는지는 몰라요. 이 두 프롬프트가 그 부분을 맡아요.
+
+### 1. 떠나는 에이전트에게 인계 메모를 부탁하기
+
+```text
+이 프로젝트를 [Codex / Claude Code]로 옮길 거야. 새 에이전트가 코드만 보고는 알 수 없는 것만 담아 HANDOFF.md를 써 줘. 이번 대화, 네가 기억하는 이 프로젝트 내용, AGENTS.md나 CLAUDE.md, 최근 커밋을 참고해.
+
+먼저 결정한 것을 10개까지 이유와 함께 적고, 날짜를 찾을 수 있으면 날짜도 적어 줘. 내가 동의한 것만 결정으로 쳐. 그다음 해 봤다가 그만둔 것과 실패한 이유를 적어 줘. 그다음 아직 끝나지 않은 일과 다음에 돌릴 명령이나 시험을 적어 줘. 결론이 안 난 의견은 따로 모아 줘.
+
+짐작한 것은 짐작이라고 표시해. 비밀번호, 키, 개인정보는 빼고, 다른 파일은 바꾸지 마.
+```
+
+넘기기 전에 직접 읽어 보세요. 잘못 짐작한 것은 고치고, 남에게 보이면 안 되는 것은 지우세요.
+
+### 2. 다음 에이전트는 남은 일 하나로 시작하기
+
+```text
+AGENTS.md와 HANDOFF.md를 읽고 지금 브랜치를 살펴봐. 아직 아무것도 고치지 마. 남은 일이 무엇인지, 이미 제외한 방법과 그 이유는 무엇인지, 다음 수정이 맞다는 걸 어떻게 증명할지 말해 줘. 메모와 코드가 다르면 둘 다 보여 줘.
+```
+
+2026년 12월 23일에 작은 예제 프로젝트에서 두 프롬프트를 양쪽 방향으로 돌려 봤어요. 다음 에이전트는 아무것도 고치기 전에 빠진 시험부터 짚었어요.
+
+## 변경 사항이 넘어갔는지 확인하기
+
+새 작업 폴더는 깨끗하고 커밋도 맞는데 수정한 내용만 없을 수 있어요. 커밋하지 않은 작업은 만든 폴더에만 남기 때문이에요.
+
+[check_handoff.py](scripts/check_handoff.py)를 두 저장소 바깥에 저장하고 각 작업 폴더에서 돌리세요.
+
+```sh
+python3 ~/check_handoff.py             # 보내는 쪽 폴더에서. 한 줄이 나와요
+python3 ~/check_handoff.py --compare   # 받는 쪽 폴더에서. 그 줄을 붙여 넣어요
+```
+
+```text
+REVIEW. Same commit, local changes present.
+Sender   tracked=1 untracked=1 conflicts=0
+Receiver tracked=0 untracked=0 conflicts=0
+Check the files locally. Equal counts can hide different edits.
+```
+
+내 컴퓨터의 Git만 부르고, 파일 이름이나 내용, 경로, 브랜치 이름은 출력하지 않아요. 스테이징, 커밋, 업로드도 하지 않아요. Python 3.8 이상과 최근 Git만 있으면 돼요.
+
+파일 내용이 같은데도 커밋이 달라지는 경우가 궁금하면 빈 폴더에서 [try_review.py](scripts/try_review.py)를 돌려 보세요. 임시 저장소를 만들어 결과를 보여 주고 지워요.
+
+## 한 프로젝트에서 둘 다 쓰기
+
+- **규칙** `AGENTS.md`에 모으세요. Codex가 읽고, Claude Code 2.1.277부터는 프로젝트에 `CLAUDE.md`가 없으면 이 파일을 읽어요. 두 파일이 다 있으면 `CLAUDE.md`에 `@AGENTS.md` 한 줄만 두세요. 그러면 고칠 파일이 하나예요. 시작용 파일은 [templates](templates)에 있어요.
+- **결정** 한쪽에서 정한 것은 저절로 다른 쪽에 가지 않아요. 둘 다 열 수 있는 [결정 기록](templates/DECISIONS.ko.md)을 두고, 새 결정이 나오면 옛 결정에 "대체됨"이라고 표시하세요.
+- **수정** 한 작업 폴더에서는 한 번에 한 에이전트만 쓰게 하세요.
+
+## 파일로 부족해질 때
+
+파일은 컴퓨터 한 대에서 프로젝트 하나를 할 때 잘 맞아요. 저장소가 여럿이거나, 팀원이 있거나, 웹의 ChatGPT와 Claude도 쓰면 어려워져요. 웹의 AI는 내 저장소 안의 파일을 열 수 없거든요.
+
+그 부분을 위해 [Memolyn](https://memolyn.ai/ko/integrations/claude-code)을 만들고 있어요. 한 에이전트가 결정을 이유와 함께 저장하면 다른 에이전트가 MCP로 찾아 읽어요. 연결은 무료이고, 이 저장소의 자료는 Memolyn 없이도 모두 쓸 수 있어요.
+
+## 더 자세한 가이드
+
+- [Claude Code에서 Codex로 옮기기](https://memolyn.ai/ko/guides/claude-code-to-codex)
+- [Codex에서 Claude Code로 옮기기](https://memolyn.ai/ko/guides/codex-to-claude-code)
+- [작업 중간에 넘기는 인계 양식](https://memolyn.ai/ko/guides/claude-code-codex-handoff)
+- [지난 ChatGPT·Claude 대화에서 정한 것 찾기](https://memolyn.ai/ko/guides/find-old-chatgpt-claude-chats)
+- [결정 기록 양식과 무료 엑셀 파일](https://memolyn.ai/ko/guides/decision-log-template)
+
+## 출처
+
+2026년 12월 23일에 읽었어요. 명령어는 바뀔 수 있으니 다르게 보이면 원문을 확인하세요.
+
+- OpenAI [가져오기](https://learn.chatgpt.com/docs/import), [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- Anthropic [Claude Code 명령어](https://code.claude.com/docs/en/commands), [메모리](https://code.claude.com/docs/en/memory)
+
+스테이징한 파일과 실행 권한 사례를 알려 주고 Debian 12에서 스크립트를 돌려 준 [hendryyeh 님과 다른 분들](https://github.com/openai/codex/discussions/69423)께 감사해요. 빠진 경우를 찾으면 이슈로 알려 주세요.

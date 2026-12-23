@@ -1,0 +1,114 @@
+# Move work between Claude Code and Codex
+
+Import commands, two prompts, fill-in templates and a small script that checks whether the next agent really has your changes. Use it when you switch from Claude Code to Codex, go the other way, or run both on one project.
+
+[한국어](README.ko.md) · MIT license · No account or API key needed
+
+## Pick your case
+
+| What you're doing | What to use |
+| --- | --- |
+| Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
+| Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
+| Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
+
+## Claude Code to Codex
+
+1. Open Codex in the project folder.
+2. Type `/import` and choose **Claude Code**.
+3. Pick the setup, project files and recent chats you want to bring.
+
+This brings your instructions, skills, hooks, MCP servers, project memories and chats from the last 30 days. Your Claude Code setup stays as it is. In the ChatGPT desktop app it's under **Settings → Import**.
+
+Check these before you give Codex real work.
+
+- **AGENTS.md** Codex stops adding instruction files once they reach 32 KiB together, unless you raise the limit. Shorten a long file or split it by folder.
+- **MCP servers and plugins** You may have to sign in again.
+- **Hooks** They can behave differently. Run each one once.
+- **Project memories** Codex memories are off by default. Turn them on in the desktop app under Settings → Personalization.
+
+## Codex to Claude Code
+
+```sh
+claude import codex --dry-run   # shows what it found and writes nothing
+claude import codex             # pick what to bring
+```
+
+You need Claude Code 2.1.213 or later. It brings your instructions, MCP servers, skills, commands and subagents. Your chats stay in Codex, so send prompt 1 before you leave. Type `/mcp` afterwards to check each server and sign in where it asks.
+
+## What an import can't bring
+
+An import moves files. It doesn't know which idea you agreed to, what you tried and dropped, or what's half finished. These two prompts cover that.
+
+### 1. Ask the agent you're leaving for a handoff
+
+```text
+I'm moving this project to [Codex / Claude Code]. Write HANDOFF.md with only what a new agent can't learn from the code. Use this session, your memory of this project, AGENTS.md or CLAUDE.md, and the recent commits.
+
+Start with up to 10 decisions, each with the reason and the date if you can find it. Count something as decided only if I agreed to it. Then list what we tried and dropped, with why it failed. Then list what's unfinished, with the next command or test to run. Keep ideas we never settled in their own list.
+
+Mark anything you're guessing. Leave out passwords, keys and personal details. Don't change any other file.
+```
+
+Read the file before you pass it on. Correct what it guessed wrong and take out anything private.
+
+### 2. Start the next agent on one unfinished task
+
+```text
+Read AGENTS.md and HANDOFF.md, then look at the current branch. Don't edit anything yet. Tell me what's unfinished, what we already ruled out and why, and how you'd prove the next change works. If the notes and the code disagree, show me both.
+```
+
+We ran both prompts in both directions on a small sample project on December 23, 2026. The next agent named the missing test before it edited anything.
+
+## Check that your changes arrived
+
+A fresh worktree can be clean, show the right commit and still be missing the fix. Uncommitted work stays in the folder where you made it.
+
+Save [check_handoff.py](scripts/check_handoff.py) outside both repositories and run it in each worktree.
+
+```sh
+python3 ~/check_handoff.py             # in the sender's worktree, prints one line
+python3 ~/check_handoff.py --compare   # in the receiver's worktree, paste that line
+```
+
+```text
+REVIEW. Same commit, local changes present.
+Sender   tracked=1 untracked=1 conflicts=0
+Receiver tracked=0 untracked=0 conflicts=0
+Check the files locally. Equal counts can hide different edits.
+```
+
+It calls Git on your computer and prints no file names, contents, paths or branch names. It never stages, commits or uploads anything. Python 3.8+ and a recent Git are enough.
+
+Want to see how matching files can still produce two different commits? Run [try_review.py](scripts/try_review.py) in an empty folder. It builds a throwaway repository, prints the result and deletes it.
+
+## Using both on one project
+
+- **Rules** Keep them in `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If you have both files, put `@AGENTS.md` in `CLAUDE.md` so there's one copy to edit. Starters for both are in [templates](templates).
+- **Decisions** What you settle in one agent never reaches the other by itself. Keep a [decision log](templates/DECISIONS.md) that both can open, and mark an old entry Replaced when a new one takes over.
+- **Edits** Let one agent write in a worktree at a time.
+
+## When a file isn't enough
+
+A file works for one project on one computer. It gets harder with several repositories, a teammate, or ChatGPT and Claude on the web, which can't open a file in your repo.
+
+I'm building [Memolyn](https://memolyn.ai/integrations/claude-code) for that part. One agent saves a decision with its reason and another looks it up over MCP. Connecting is free, and nothing in this repo needs it.
+
+## Longer guides
+
+- [Move from Claude Code to Codex](https://memolyn.ai/guides/claude-code-to-codex)
+- [Move from Codex to Claude Code](https://memolyn.ai/guides/codex-to-claude-code)
+- [Mid-task handoff template, with an interactive check](https://memolyn.ai/guides/claude-code-codex-handoff)
+- [Find old ChatGPT and Claude chats and decisions](https://memolyn.ai/guides/find-old-chatgpt-claude-chats)
+- [Decision log template, with a free Excel file](https://memolyn.ai/guides/decision-log-template)
+
+## Sources
+
+Read on December 23, 2026. Commands change, so check the originals if something looks different.
+
+- OpenAI, [Import](https://learn.chatgpt.com/docs/import) and [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- Anthropic, [Claude Code commands](https://code.claude.com/docs/en/commands) and [memory](https://code.claude.com/docs/en/memory)
+
+Thanks to [hendryyeh and others](https://github.com/openai/codex/discussions/69423) for the staged file and permission cases, and for running the script on Debian 12. Found a case it misses? Open an issue.
