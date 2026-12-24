@@ -112,9 +112,18 @@ Want to see how matching files can still produce two different commits? Run [try
 
 ## When a file isn't enough
 
-A file works for one project on one computer. It gets harder with several repositories, a teammate, or ChatGPT and Claude on the web, which can't open a file in your repo.
+**Can the next agent find a decision without the repo?**
 
-I'm building [Memolyn](https://memolyn.ai/integrations/claude-code) for that part. One agent saves a decision with its reason and another looks it up over MCP. Connecting is free, and nothing in this repo needs it.
+A new chat might have access to your repository and still miss a decision that only exists in an uncommitted file. Send just the relevant entry from `DECISIONS.md` if the recipient is allowed to see it.
+
+For repeated handoffs, connect both tools to the same practice project in a shared memory service. I build [Memolyn](https://memolyn.ai/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_en). The file-based steps above work without it.
+
+1. Use an empty practice project. Choose a color for a fictional **Kite** prototype. Make up a reason for choosing it. Keep both out of the repo. Save them with the first agent and open the saved entry to confirm it landed.
+2. Start a new chat in the other tool with read access to that project. Send only the question below. Leave this README and the first chat out.
+
+> Search only the practice project I select. Which color did we pick for Kite, and why? Show the saved entry. If you can’t find it, say so. Don’t write or change anything.
+
+Check the entry, the color and the reason. A plausible color alone could be a guess. If the entry is missing, [check the connection and project](https://memolyn.ai/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_en) before saving another copy. Try the same question tomorrow in a fresh chat.
 
 ## Longer guides
 

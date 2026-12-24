@@ -112,9 +112,18 @@ Check the files locally. Equal counts can hide different edits.
 
 ## 파일로 부족해질 때
 
-파일은 컴퓨터 한 대에서 프로젝트 하나를 할 때 잘 맞아요. 저장소가 여럿이거나, 팀원이 있거나, 웹의 ChatGPT와 Claude도 쓰면 어려워져요. 웹의 AI는 내 저장소 안의 파일을 열 수 없거든요.
+**저장소를 열지 않고도 지난 결정을 찾을 수 있을까요?**
 
-그 부분을 위해 [Memolyn](https://memolyn.ai/ko/integrations/claude-code)을 만들고 있어요. 한 에이전트가 결정을 이유와 함께 저장하면 다른 에이전트가 MCP로 찾아 읽어요. 연결은 무료이고, 이 저장소의 자료는 Memolyn 없이도 모두 쓸 수 있어요.
+새 대화에서 저장소를 열 수 있어도 내 컴퓨터에만 남은 변경 사항은 빠질 수 있어요. 한 번만 넘길 거라면 상대가 볼 수 있는 내용인지 확인하고 `DECISIONS.md`에서 필요한 부분만 보내세요.
+
+자주 넘긴다면 두 도구를 같은 연습 프로젝트에 연결해 보세요. 제가 만드는 [메몰린](https://memolyn.ai/ko/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_ko)으로도 할 수 있어요. 위의 파일 실습은 별도 서비스 없이 할 수 있습니다.
+
+1. 빈 연습 프로젝트를 준비하세요. 가상의 시제품 **카이트**에 쓸 색과 그 이유를 정하세요. 저장소에는 적지 말고 첫 번째 AI로 연습 프로젝트에 저장하세요. 기록을 직접 열어 저장됐는지 확인하세요.
+2. 다른 도구에서 연습 프로젝트를 읽을 수 있는 계정으로 새 대화를 여세요. 이 문서나 앞 대화를 붙여 넣지 말고 아래 질문만 보내세요.
+
+> 내가 고른 연습 프로젝트에서만 찾아줘. 카이트는 무슨 색으로 하기로 했어? 왜 그 색을 골랐어? 근거가 된 기록도 보여 줘. 못 찾으면 못 찾았다고 해 줘. 저장하거나 수정하지 마.
+
+색만 맞히면 우연일 수 있어요. 이유와 근거가 된 기록까지 확인하세요. 기록이 안 나오면 다시 저장하기 전에 [연결과 프로젝트부터 확인하세요](https://memolyn.ai/ko/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_ko). 내일 새 대화에서도 같은 질문을 해 보세요.
 
 ## 더 자세한 가이드
 
