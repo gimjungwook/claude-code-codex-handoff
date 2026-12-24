@@ -2,7 +2,7 @@
 
 가져오기 명령어, 인계 프롬프트, 채워 쓰는 양식, 그리고 다음 에이전트에게 변경 사항이 정말 넘어갔는지 확인하는 작은 스크립트예요. Claude Code에서 Codex로 옮길 때, 반대로 옮길 때, 한 프로젝트에서 둘을 함께 쓸 때 쓰세요.
 
-[English](README.md) · MIT 라이선스 · 계정이나 API 키가 필요 없어요
+[English](README.md) · MIT 라이선스 · 양식과 Git 검사는 오프라인에서도 쓸 수 있어요
 
 ## 내 상황 고르기
 
@@ -15,6 +15,18 @@
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
 | 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
 | 가져온 뒤 결정이 바뀌었을 때 | [받는 쪽에 어디까지 반영됐는지 확인하기](prompts/5-check-a-changed-decision.md#한국어) |
+
+## Codex CLI에서 확인하기
+
+[읽기 목록 실습](prompts/5-check-a-changed-decision.md#한국어)에서 원본만 고친 다음, **받는 쪽 폴더**에서 터미널을 여세요. Codex CLI를 설치하고 로그인했다면 아래 명령으로 새 대화를 시작할 수 있어요.
+
+```sh
+codex --cd "$PWD" --sandbox read-only
+```
+
+> 이 폴더의 DECISIONS.md만 읽어 줘. 파일이 없으면 거기서 멈춰. 웹이랑 iOS에서 한 페이지에 각각 몇 개씩 보여 주기로 했어? 근거가 된 결정 번호랑 아직 제안으로 남은 것도 알려 줘.
+
+둘 다 25개라고 나오면 받는 쪽 파일부터 열어 보세요. D1만 넘어왔다면 그 답이 맞아요. D2까지 있으면 iOS만 50개예요. D3는 아직 제안이고요.
 
 ## Claude Code에서 Codex로
 

@@ -2,7 +2,7 @@
 
 Import commands, handoff prompts, fill-in templates and a small script that checks whether the next agent really has your changes. Use it when you switch from Claude Code to Codex, go the other way, or run both on one project.
 
-[한국어](README.ko.md) · MIT license · No account or API key needed
+[한국어](README.ko.md) · MIT license · The templates and Git checks work offline
 
 ## Pick your case
 
@@ -15,6 +15,18 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
 | A decision changed after the import | [Check which version arrived](prompts/5-check-a-changed-decision.md) |
+
+## Codex CLI quick check
+
+Which copy of the project can Codex see? Try [the reading list exercise](prompts/5-check-a-changed-decision.md). Once you’ve changed the original, open a terminal in the **receiving folder**. With Codex CLI installed and signed in, start a fresh session there.
+
+```sh
+codex --cd "$PWD" --sandbox read-only
+```
+
+> Read only the local DECISIONS.md. Quote the decision IDs you found. How many items should fit on a page on web and on iOS? Which change is still a proposal? If the file is missing, stop.
+
+If Codex says 25 on both platforms, look at the receiving file first. A copy with just D1 still says 25. If D2 is there, iOS should have changed to 50. D3 was never approved.
 
 ## Claude Code to Codex
 
