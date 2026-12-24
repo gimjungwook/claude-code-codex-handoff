@@ -14,6 +14,7 @@
 | 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
 | 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
+| 가져온 뒤 결정이 바뀌었을 때 | [받는 쪽에 어디까지 반영됐는지 확인하기](prompts/5-check-a-changed-decision.md#한국어) |
 
 ## Claude Code에서 Codex로
 

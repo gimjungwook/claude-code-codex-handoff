@@ -14,6 +14,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
+| A decision changed after the import | [Check which version arrived](prompts/5-check-a-changed-decision.md) |
 
 ## Claude Code to Codex
 
