@@ -7,7 +7,7 @@ I'm moving this project to [Codex / Claude Code]. Write HANDOFF.md with only wha
 
 Start with up to 10 decisions, each with the reason and the date if you can find it. Count something as decided only if I agreed to it. Then list what we tried and dropped, with why it failed. Then list what's unfinished, with the next command or test to run. Keep ideas we never settled in their own list.
 
-Mark anything you're guessing. Leave out passwords, keys and personal details. Don't change any other file.
+If a command depends on where it runs, include the starting folder relative to the repository root if safe to share. Otherwise mark it for local verification. Mark anything you're guessing. Leave out passwords, keys and personal details. Don't change any other file.
 ```
 
 ## 한국어
@@ -17,5 +17,5 @@ Mark anything you're guessing. Leave out passwords, keys and personal details. D
 
 먼저 결정한 것을 10개까지 이유와 함께 적고, 날짜를 찾을 수 있으면 날짜도 적어 줘. 내가 동의한 것만 결정으로 쳐. 그다음 해 봤다가 그만둔 것과 실패한 이유를 적어 줘. 그다음 아직 끝나지 않은 일과 다음에 돌릴 명령이나 시험을 적어 줘. 결론이 안 난 의견은 따로 모아 줘.
 
-짐작한 것은 짐작이라고 표시해. 비밀번호, 키, 개인정보는 빼고, 다른 파일은 바꾸지 마.
+명령을 어느 폴더에서 실행했는지가 중요하면 공유해도 되는 상대 경로만 적어 줘. 비공개 경로라면 직접 확인할 항목이라고 표시해 줘. 짐작한 것은 짐작이라고 표시해. 비밀번호, 키, 개인정보는 빼고, 다른 파일은 바꾸지 마.
 ```

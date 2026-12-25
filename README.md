@@ -15,6 +15,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
 | A decision changed after the import | [Check which version arrived](prompts/5-check-a-changed-decision.md) |
+| Same commit, different settings | [Check the starting folder](prompts/6-starting-folder.md) |
 
 ## Codex CLI quick check
 
@@ -63,7 +64,7 @@ I'm moving this project to [Codex / Claude Code]. Write HANDOFF.md with only wha
 
 Start with up to 10 decisions, each with the reason and the date if you can find it. Count something as decided only if I agreed to it. Then list what we tried and dropped, with why it failed. Then list what's unfinished, with the next command or test to run. Keep ideas we never settled in their own list.
 
-Mark anything you're guessing. Leave out passwords, keys and personal details. Don't change any other file.
+If a command depends on where it runs, include the starting folder relative to the repository root if safe to share. Otherwise mark it for local verification. Mark anything you're guessing. Leave out passwords, keys and personal details. Don't change any other file.
 ```
 
 Read the file before you pass it on. Correct what it guessed wrong and take out anything private.

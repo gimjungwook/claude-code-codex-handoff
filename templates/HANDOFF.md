@@ -1,6 +1,7 @@
 # Handoff · [task and date]
 
 - Project and branch: [project / branch / commit]
+- Starting folder: [relative to the repo root, or root]
 - Uncommitted work: [files to check locally]
 - Decision: [choice and reason]
 - Ruled out: [attempt and what failed]
