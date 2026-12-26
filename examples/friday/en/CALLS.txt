@@ -1,0 +1,23 @@
+A
+Customer: Could you add CSV export by Friday?
+Product: I'll let you know by Friday whether we can do that.
+
+B
+Customer: Can I get the May figures in CSV?
+Support: I'll send you the file by Friday.
+
+C
+Customer: When can I export the figures myself?
+Product: Starting Friday, you'll be able to download a CSV from this page.
+
+D
+Customer: We need CSV export by Friday.
+Product: How many people need it?
+
+E
+Sales: We'll have CSV export by Friday.
+Sales, later in the same call: I need to correct that. I can give you an estimate by Friday. I can't promise a release date.
+
+F
+Customer: Can your team add a CSV download?
+Product: Yes, we'll add it. We'll let you know our schedule by Friday.

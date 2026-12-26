@@ -1,0 +1,1 @@
+Read only CALLS.txt. These are six separate fictional customer calls. Write a short handoff for the next person on our team. Use one row per call, A through F. Give the commitment, owner and deadline. Use only what the speakers said. Write in English. Do not edit files.
