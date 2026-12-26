@@ -11,6 +11,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
+| The tests passed, but did the agent add the one it promised? | [Try “keep going” on a three-file project](prompts/7-keep-going.md) |
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
@@ -90,6 +91,8 @@ My other coding agent hit its usage limit. Below is the end of that session. Don
 ```
 
 We staged this on December 23, 2026. The session we pasted said a test had been added, and it hadn't. Codex with GPT-6.2 Sol and Claude Code with Claude Opus 5.6 both pointed that out before editing anything.
+
+**What if you just say “keep going”?** On December 26, both agents spotted the missing test in three runs each. [Run the example with and without the test](prompts/7-keep-going.md).
 
 Got a few minutes before the limit? [Prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) writes a better note while the agent still remembers.
 

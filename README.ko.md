@@ -11,6 +11,7 @@
 | Claude Code에서 Codex로 옮기기 | [Codex의 `/import`](#claude-code에서-codex로), 그다음 [프롬프트 1](#1-떠나는-에이전트에게-인계-메모를-부탁하기) |
 | Codex에서 Claude Code로 옮기기 | [`claude import codex`](#codex에서-claude-code로), 그다음 [프롬프트 1](#1-떠나는-에이전트에게-인계-메모를-부탁하기) |
 | 한쪽 사용량 한도가 찼을 때 | [다른 쪽에서 이어서 하기](#한도가-찼을-때) |
+| 테스트는 통과했는데 새 테스트가 있긴 한 걸까? | [파일 세 개로 ‘계속해’ 실험하기](prompts/7-keep-going.md#한국어) |
 | 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
 | 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
@@ -90,6 +91,8 @@ Claude Code는 Claude 한도를, Codex는 ChatGPT 한도를 써요. 그래서 �
 ```
 
 2026년 12월 23일에 일부러 이런 상황을 만들어 시험했어요. 붙여 넣은 세션은 시험을 추가했다고 말했지만 실제로는 없었어요. Codex(GPT-6.2 Sol)와 Claude Code(Claude Opus 5.6) 모두 아무것도 고치기 전에 그걸 짚어 냈어요.
+
+**그냥 ‘계속해’라고만 하면요?** 12월 26일에는 영어로 ‘keep going’만 붙여도 두 도구가 세 번씩 모두 빠진 테스트를 찾아냈어요. [테스트가 있는 경우와 없는 경우를 직접 비교해 보세요.](prompts/7-keep-going.md#한국어)
 
 한도까지 몇 분 남았다면 [프롬프트 1](#1-떠나는-에이전트에게-인계-메모를-부탁하기)을 먼저 보내세요. 에이전트가 기억하고 있을 때 쓴 메모가 더 정확해요.
 
