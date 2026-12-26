@@ -123,7 +123,7 @@ Want to see how matching files can still produce two different commits? Run [try
 ## Using both on one project
 
 - **Rules** Keep them in `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If you have both files, put `@AGENTS.md` in `CLAUDE.md` so there's one copy to edit. Starters for both are in [templates](templates).
-- **Decisions** What you settle in one agent never reaches the other by itself. Keep a [decision log](templates/DECISIONS.md) that both can open, and mark an old entry Replaced when a new one takes over.
+- **Decisions** What you settle in one agent never reaches the other by itself. Keep a [decision log](templates/DECISIONS.md) that both can open, and mark an old entry Replaced when a new one takes over. [Check whether a teammate sees a revised policy](prompts/8-team-check.md).
 - **Edits** Let one agent write in a worktree at a time.
 
 ## When a file isn't enough

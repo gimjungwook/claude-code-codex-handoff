@@ -123,7 +123,7 @@ Check the files locally. Equal counts can hide different edits.
 ## 한 프로젝트에서 둘 다 쓰기
 
 - **규칙** `AGENTS.md`에 모으세요. Codex가 읽고, Claude Code 2.1.277부터는 프로젝트에 `CLAUDE.md`가 없으면 이 파일을 읽어요. 두 파일이 다 있으면 `CLAUDE.md`에 `@AGENTS.md` 한 줄만 두세요. 그러면 고칠 파일이 하나예요. 시작용 파일은 [templates](templates)에 있어요.
-- **결정** 한쪽에서 정한 것은 저절로 다른 쪽에 가지 않아요. 둘 다 열 수 있는 [결정 기록](templates/DECISIONS.ko.md)을 두고, 새 결정이 나오면 옛 결정에 "대체됨"이라고 표시하세요.
+- **결정** 한쪽에서 정한 것은 저절로 다른 쪽에 가지 않아요. 둘 다 열 수 있는 [결정 기록](templates/DECISIONS.ko.md)을 두고, 새 결정이 나오면 옛 결정에 "대체됨"이라고 표시하세요. [바뀐 규칙이 동료에게도 보이는지 확인해 보세요.](prompts/8-team-check.ko.md)
 - **수정** 한 작업 폴더에서는 한 번에 한 에이전트만 쓰게 하세요.
 
 ## 파일로 부족해질 때
