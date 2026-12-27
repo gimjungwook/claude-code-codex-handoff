@@ -17,6 +17,7 @@
 | 동료도 같은 파일을 보고 있는지 확인하기 | [질문만 보내기](prompts/read-check.ko.md) · [연습 준비하기](examples/reader/README.md#한국어) |
 | 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
+| 새 대화에서 방금 저장한 결정을 찾을 수 있을까? | [앱 하나로 확인하기](#파일로-부족해질-때) |
 | 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
 | 가져온 뒤 결정이 바뀌었을 때 | [받는 쪽에 어디까지 반영됐는지 확인하기](prompts/5-check-a-changed-decision.md#한국어) |
 | 같은 커밋인데 설정값이 다를 때 | [시작 폴더 확인하기](prompts/6-starting-folder.md#한국어) |
@@ -135,14 +136,19 @@ Check the files locally. Equal counts can hide different edits.
 
 새 대화에서 저장소를 열 수 있어도 내 컴퓨터에만 남은 변경 사항은 빠질 수 있어요. 한 번만 넘길 거라면 상대가 볼 수 있는 내용인지 확인하고 `DECISIONS.md`에서 필요한 부분만 보내세요.
 
-자주 넘긴다면 두 도구를 같은 연습 프로젝트에 연결해 보세요. 제가 만드는 [메몰린](https://memolyn.ai/ko/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_ko)으로도 할 수 있어요. 위의 파일 실습은 별도 서비스 없이 할 수 있습니다.
+처음엔 앱 하나면 돼요. 제가 만드는 [메몰린](https://memolyn.ai/ko/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_ko)에서 빈 연습 프로젝트를 만들고 지금 쓰는 앱을 연결하세요. 위의 파일 실습은 따로 가입할 필요가 없어요.
 
-1. 빈 연습 프로젝트를 준비하세요. 가상의 시제품 **카이트**에 쓸 색과 그 이유를 정하세요. 저장소에는 적지 말고 첫 번째 AI로 연습 프로젝트에 저장하세요. 기록을 직접 열어 저장됐는지 확인하세요.
-2. 다른 도구에서 연습 프로젝트를 읽을 수 있는 계정으로 새 대화를 여세요. 이 문서나 앞 대화를 붙여 넣지 말고 아래 질문만 보내세요.
+**첫 대화에서** 가상의 시제품 카이트에 쓸 색과 그 이유를 직접 정하세요. 아래 두 칸을 채워서 보내고 저장된 기록을 열어 보세요.
 
-> 내가 고른 연습 프로젝트에서만 찾아줘. 카이트는 무슨 색으로 하기로 했어? 왜 그 색을 골랐어? 근거가 된 기록도 보여 줘. 못 찾으면 못 찾았다고 해 줘. 저장하거나 수정하지 마.
+> 내가 고른 메몰린 연습 프로젝트에만 이 결정을 저장해 줘. 카이트에 쓸 색은 [색]으로 정했어. [이유] 때문이야. 어느 프로젝트인지 모르면 먼저 물어봐.
 
-색만 맞히면 우연일 수 있어요. 이유와 근거가 된 기록까지 확인하세요. 기록이 안 나오면 다시 저장하기 전에 [연결과 프로젝트부터 확인하세요](https://memolyn.ai/ko/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_ko). 내일 새 대화에서도 같은 질문을 해 보세요.
+**같은 앱에서 새 대화**를 여세요. 같은 연습 프로젝트를 고르고 아래 질문만 보내세요.
+
+> 내가 고른 메몰린 연습 프로젝트에서만 찾아줘. 카이트는 무슨 색으로 하기로 했어? 왜 그 색을 골랐어? 근거가 된 기록을 보여 줘. 못 찾으면 그렇다고 말해 줘. 저장하거나 수정하지 마.
+
+색은 우연히 맞힐 수도 있어요. 이유가 맞는지, 답에 나온 기록이 실제로 열리는지도 보세요. 다시 저장하기 전에 [연결과 프로젝트를 확인하세요](https://memolyn.ai/ko/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_ko).
+
+내일 새 대화에서 같은 질문을 해 보세요. 도구를 바꿀 때는 두 번째 앱에 같은 프로젝트의 읽기 권한이 있는지 확인하고 질문만 보내세요.
 
 ## 더 자세한 가이드
 

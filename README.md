@@ -17,6 +17,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Did my teammate get the same file? | [Send just the question](prompts/read-check.md) or [set up the test](examples/reader/README.md) |
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
+| Will a fresh chat find the decision I just saved? | [Test it in one app](#when-a-file-isnt-enough) |
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
 | A decision changed after the import | [Check which version arrived](prompts/5-check-a-changed-decision.md) |
 | Same commit, different settings | [Check the starting folder](prompts/6-starting-folder.md) |
@@ -135,14 +136,19 @@ Want to see how matching files can still produce two different commits? Run [try
 
 A new chat might have access to your repository and still miss a decision that only exists in an uncommitted file. Send just the relevant entry from `DECISIONS.md` if the recipient is allowed to see it.
 
-For repeated handoffs, connect both tools to the same practice project in a shared memory service. I build [Memolyn](https://memolyn.ai/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_en). The file-based steps above work without it.
+For this check, connect one app to an empty practice project in [Memolyn](https://memolyn.ai/integrations/claude-code?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=first_recall_en), which I build. The file templates above work without an account.
 
-1. Use an empty practice project. Choose a color for a fictional **Kite** prototype. Make up a reason for choosing it. Keep both out of the repo. Save them with the first agent and open the saved entry to confirm it landed.
-2. Start a new chat in the other tool with read access to that project. Send only the question below. Leave this README and the first chat out.
+**First chat.** Pick a color for a fictional prototype called Kite. Make up a reason only you know. Fill in both blanks, send the message, then open the saved entry to check it.
 
-> Search only the practice project I select. Which color did we pick for Kite, and why? Show the saved entry. If you can’t find it, say so. Don’t write or change anything.
+> Save this decision only in the Memolyn practice project I selected. We chose [color] for Kite because [reason]. If you’re unsure which project I mean, ask before saving.
 
-Check the entry, the color and the reason. A plausible color alone could be a guess. If the entry is missing, [check the connection and project](https://memolyn.ai/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_en) before saving another copy. Try the same question tomorrow in a fresh chat.
+**New chat, same app.** Select the same practice project. Send just this question.
+
+> Search only the selected Memolyn practice project. Which color did we pick for Kite, and why? Show the saved entry. Say if you can’t find it. Don’t write or change anything.
+
+The color might be a lucky guess. Check the reason and open the entry. If either is missing, [check the connection and project](https://memolyn.ai/guides/mcp-memory-not-found?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=recall_help_en) before saving another copy.
+
+Try the question again tomorrow in a fresh chat. When you switch tools, check that the second app can read the same practice project and send just the question.
 
 ## Longer guides
 
