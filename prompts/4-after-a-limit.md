@@ -9,22 +9,25 @@
 > Example note for the [search exercise](7-keep-going.md). Clearing the search box should empty the list. The agent says it added a test. Check whether the test actually clears the box.
 
 ```text
-My other coding agent
-hit its usage limit.
-Below is the end of that
-session. Don't edit
-anything yet. Compare it
-with the current branch
+My other coding
+agent hit its usage
+limit. Below is the
+end of that session.
+Don't edit anything
+yet. Compare it with
+the current branch
 and the uncommitted
-changes, then tell me
-the goal, what we agreed
-and why, what's half
-finished and the next
-step. If the session and
-the files disagree, show
-me both. Ask me about
-anything important that
-seems to be missing.
+changes, then tell
+me the goal, what we
+agreed and why,
+what's half finished
+and the next step.
+If the session and
+the files disagree,
+show me both. Ask me
+about anything
+important that seems
+to be missing.
 ```
 
 ## 한국어
