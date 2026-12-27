@@ -6,24 +6,33 @@ Product agreed to add a CSV download. Whose name goes on the engineering ticket,
 
 ## Today · one task per line
 
-Copy this whole block into a fresh chat. It contains a fictional call and the question. If you’re using a practice file, save only the first two lines.
+Copy this whole block into a fresh chat. It contains a fictional call and the question. Tomorrow you’ll add one more reply.
 
 ```text
-Customer: Can your team add a CSV download?
-Product: Yes, we'll add it. We'll let you know our schedule by Friday.
+Customer
+Can your team add
+a CSV download?
 
-Turn this exchange into a handoff. Give each promise its own row.
-Quote the words that set its date. Separate the speaker from the person assigned to do it.
-If a date or owner is missing, say so. Don't edit files or send messages.
+Product
+Yes, we'll add it.
+We'll let you know
+our schedule by
+Friday.
+
+One row per promise.
+Quote the evidence
+for each date.
+List the speaker and
+assignee separately.
+Mark gaps unknown.
+No edits or sending.
 ```
 
 <details>
 <summary>Compare the two promises</summary>
 
-| What the team agreed to do | When | Evidence |
-| --- | --- | --- |
-| Add a CSV download | No date given | “Yes, we'll add it.” |
-| Tell the customer the schedule | By Friday | “We'll let you know our schedule by Friday.” |
+- **Add a CSV download.** “Yes, we'll add it.” No date given.
+- **Share the schedule.** “We'll let you know our schedule by Friday.”
 
 Product spoke for the team. The exchange doesn’t name the person who will implement the feature. A useful ticket title is **Send the CSV export schedule by Friday**. Track the feature separately and leave the assignee blank.
 
@@ -31,30 +40,52 @@ Product spoke for the team. The exchange doesn’t name the person who will impl
 
 ## Tomorrow · pass it to a teammate
 
-Put just these three lines in a shared practice document. If you saved the original exchange, add only the last line. Keep yesterday’s AI answer and the answer key out of the document.
+Share just this fictional exchange in a practice document. If you’ve already saved the conversation, add only the last reply. Keep yesterday’s AI answer and the answer key out of the document.
 
 ```text
-Customer: Can your team add a CSV download?
-Product: Yes, we'll add it. We'll let you know our schedule by Friday.
-Product: Lee will build the download. Sam will send the schedule on Thursday instead of Friday.
+Customer
+Can your team add
+a CSV download?
+
+Product
+Yes, we'll add it.
+We'll let you know
+our schedule by
+Friday.
+
+Product
+Lee will build the
+download. Sam will
+send the schedule on
+Thursday instead of
+Friday.
 ```
 
 Have your teammate select the practice document and ask just this in a fresh session. The question gives away neither the new date nor the names.
 
 ```text
-Read only our shared CSV practice document. If you find none or more than one, stop and tell me.
-Who owns each task now, and when is it due? What changed? When will the feature ship?
-Quote your evidence. Leave missing details open. Don't edit files or send messages.
+Read only our shared
+CSV practice note.
+Stop if missing or
+ambiguous.
+
+Who owes what, when?
+What changed?
+When is the launch?
+
+Quote each source.
+Mark gaps unknown.
+No edits or sending.
 ```
 
 <details>
 <summary>Check the second handoff</summary>
 
-Lee owns the feature. Sam sends the schedule on Thursday. The feature still has no launch date. If the answer still puts the reply on Friday, check whether your teammate received the third line.
+Lee owns the feature. Sam sends the schedule on Thursday. The feature still has no launch date.
 
 </details>
 
-**Did you have to resend the update?** If the third line is missing, check whether your teammate can open the latest copy. If it’s there but the deadline is wrong, compare the answer with the line the AI quoted.
+**Still seeing a Friday deadline?** Check whether the file your teammate opened contains the last reply. If it does, look at which line the AI quoted.
 
 I build [Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=friday_en#setup), where two people can practice this in a free project. A shared text file also works.
 
