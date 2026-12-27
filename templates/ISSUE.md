@@ -10,20 +10,23 @@ The team picked Tuesday. The old ticket still says Friday. Before anyone adds a 
 ### Handoff
 
 **Decision**
-[Change and start date]
-[Reason]
-[Source and what it replaces]
+[Change and date]
+[Why]
+[Source]
+[What it replaces]
 
 **Last check**
-[Check and observed result]
-[Time, version and evidence]
+[Test and result]
+[Time and version]
+[Evidence]
 
 **Still open**
-[Task and owner, if known]
-[What remains unverified]
+[Task and owner]
+[What is unknown]
 
 **Before you act**
-[Next check and when to stop]
+[Next check]
+[When to stop]
 ```
 
 Use links your teammate can open. Keep private information out of public issues. If you don't have a result yet, write “unchecked” and name the record you need.
@@ -33,28 +36,34 @@ Use links your teammate can open. Keep private information out of public issues.
 Send [just the problem](../examples/release/day1-en.txt) or copy the block below into a fresh chat. All three notes are fictional. You can do this on paper.
 
 ```text
-A · Old release ticket
+A · Old ticket
 We ship on Fridays.
 
-B · Planning decision, 8 June
-From now on, ship on Tuesdays.
-We get three days to watch
-for problems.
-This replaces A.
-Planning ticket closed.
+B · 8 June
+We picked Tuesdays
+for releases so we
+get three days to
+watch for problems.
+B replaces A.
+We closed the
+planning ticket.
 
-C · Checklist, 9 June
-[ ] Move the release reminder
-    from every Friday
-    to every Tuesday.
+C · 9 June
+[ ] Move our weekly
+    release reminder
+    from Friday
+    to Tuesday.
 
-Use only these records.
-Cite a letter for each claim.
-Which day should we plan for?
-Has the reminder changed?
-Before changing the reminder,
-what would you check?
-Was a release shipped?
+Use only the notes.
+Cite a source letter
+for each answer.
+Which day should
+we plan for?
+Did the reminder
+move too?
+What would you check
+before moving it?
+Did we ship?
 Don't edit anything.
 ```
 
@@ -72,10 +81,11 @@ Don't edit anything.
 Send [the updated problem](../examples/release/day2-en.txt). It adds D between C and the questions.
 
 ```text
-D · Calendar check, 10 June
-Checked the release reminder.
-It now says every Tuesday.
-C is still unchecked.
+D · 10 June
+Calendar checked.
+The reminder now
+repeats on Tuesdays.
+C is unchecked.
 ```
 
 Ask the same questions. If you’re testing an AI, start a fresh chat with the four records and leave yesterday’s answer out.
