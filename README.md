@@ -87,12 +87,29 @@ We ran both prompts in both directions on a small sample project on December 23,
 
 Claude Code counts toward your Claude limit and Codex toward your ChatGPT limit, so the other one can usually take over. Stay in the same folder. Your uncommitted changes are there.
 
-1. Open the old session and copy the last few messages. `claude --resume` and `codex resume` list your past sessions.
-2. Start the other agent in that folder. Send the prompt below with the copied messages under it.
-3. Correct its summary, then let it work.
+1. Find the old session with `claude --resume` or `codex resume`. In a local note, write down the goal, what the agent said it changed and what you still need to check.
+2. Keep only what you have permission to share. Remove passwords, API keys, personal details, customer data and raw logs. If you can’t share the repo with the second tool, stop here.
+3. Open the other agent in the same folder. Put your edited note below this prompt. Check its summary before you let it edit.
+
+> Example note for the [search exercise](prompts/7-keep-going.md). Clearing the search box should empty the list. The agent says it added a test. Check whether the test actually clears the box.
 
 ```text
-My other coding agent hit its usage limit. Below is the end of that session. Don't edit anything yet. Compare it with the current branch and the uncommitted changes, then tell me the goal, what we agreed and why, what's half finished and the next step. If the session and the files disagree, show me both. Ask me about anything important that seems to be missing.
+My other coding agent
+hit its usage limit.
+Below is the end of that
+session. Don't edit
+anything yet. Compare it
+with the current branch
+and the uncommitted
+changes, then tell me
+the goal, what we agreed
+and why, what's half
+finished and the next
+step. If the session and
+the files disagree, show
+me both. Ask me about
+anything important that
+seems to be missing.
 ```
 
 We staged this on December 23, 2026. The session we pasted said a test had been added, and it hadn't. Codex with GPT-6.2 Sol and Claude Code with Claude Opus 5.6 both pointed that out before editing anything.
