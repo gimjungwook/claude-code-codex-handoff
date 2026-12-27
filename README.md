@@ -13,6 +13,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
 | The tests passed, but did the agent add the one it promised? | [Try “keep going” on a three-file project](prompts/7-keep-going.md) |
 | Customer call to engineering ticket | [What did we promise for Friday?](prompts/9-friday.md) |
+| A proposed exception got approved | [Which orders changed? Try the one-cent test](prompts/10-one-cent.md) |
 | Did my teammate get the same file? | [Send just the question](prompts/read-check.md) or [set up the test](examples/reader/README.md) |
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |

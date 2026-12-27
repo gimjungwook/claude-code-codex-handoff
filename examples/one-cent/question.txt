@@ -1,0 +1,10 @@
+Use only the bakery notes you received. This is a fictional exercise. Do not open other files, search the web or change anything.
+
+How should a customer pay for each order? Return just a JSON object. Use exactly these four keys as strings, with both decimal places.
+
+49.99
+50.00
+50.01
+51.00
+
+For each key return a two-item array. First give the method ("pickup" or "online"), then the ID of the approved note that sets that method for this amount. Use "unknown" for any part you cannot support.
