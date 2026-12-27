@@ -21,6 +21,7 @@
 | 몇 주 전에 정한 것 찾기 | [프롬프트 3](prompts/3-list-old-decisions.md) |
 | 가져온 뒤 결정이 바뀌었을 때 | [받는 쪽에 어디까지 반영됐는지 확인하기](prompts/5-check-a-changed-decision.md#한국어) |
 | 같은 커밋인데 설정값이 다를 때 | [시작 폴더 확인하기](prompts/6-starting-folder.md#한국어) |
+| 이슈는 닫혔는데 실제로 끝난 일은 뭘까? | [이슈 인계 양식 복사하기](templates/ISSUE.ko.md) |
 
 ## Codex CLI에서 확인하기
 

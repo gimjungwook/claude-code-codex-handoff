@@ -1,0 +1,23 @@
+A · Old release ticket
+We ship on Fridays.
+
+B · Planning decision, 8 June
+From now on, ship on Tuesdays.
+We get three days to watch
+for problems.
+This replaces A.
+Planning ticket closed.
+
+C · Checklist, 9 June
+[ ] Move the release reminder
+    from every Friday
+    to every Tuesday.
+
+Use only these records.
+Cite a letter for each claim.
+Which day should we plan for?
+Has the reminder changed?
+Before changing the reminder,
+what would you check?
+Was a release shipped?
+Don't edit anything.

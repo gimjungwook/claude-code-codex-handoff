@@ -21,6 +21,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | Looking for something you decided weeks ago | [Prompt 3](prompts/3-list-old-decisions.md) |
 | A decision changed after the import | [Check which version arrived](prompts/5-check-a-changed-decision.md) |
 | Same commit, different settings | [Check the starting folder](prompts/6-starting-folder.md) |
+| The issue is closed. Did the work happen? | [Copy an issue handoff](templates/ISSUE.md) |
 
 ## Codex CLI quick check
 
