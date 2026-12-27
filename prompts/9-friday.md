@@ -40,6 +40,8 @@ Product spoke for the team. The exchange doesn’t name the person who will impl
 
 ## Tomorrow · pass it to a teammate
 
+For Claude Code or Codex, put just the dialogue below in `CALLS.txt`. Share that file and [this question-only link](read-check.md) with your teammate. For another chat app, use the document and question below.
+
 Share just this fictional exchange in a practice document. If you’ve already saved the conversation, add only the last reply. Keep yesterday’s AI answer and the answer key out of the document.
 
 ```text

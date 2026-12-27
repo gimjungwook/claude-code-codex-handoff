@@ -1,0 +1,8 @@
+Customer
+Can your team add a CSV download?
+
+Product
+Yes, we'll add it. We'll let you know our schedule by Friday.
+
+Product
+Lee will build the download. Sam will send the schedule on Thursday instead of Friday.
