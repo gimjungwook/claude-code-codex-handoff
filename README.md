@@ -59,6 +59,8 @@ claude import codex             # pick what to bring
 
 You need Claude Code 2.1.213 or later. It brings your instructions, MCP servers, skills, commands and subagents. Your chats stay in Codex, so send prompt 1 before you leave. Type `/mcp` afterwards to check each server and sign in where it asks.
 
+Using the chat apps? [Check a ChatGPT memory before and after importing it into Claude](prompts/11-claude-memory-import.md).
+
 ## What an import can't bring
 
 An import moves files. It doesn't know which idea you agreed to, what you tried and dropped, or what's half finished. These two prompts cover that.
