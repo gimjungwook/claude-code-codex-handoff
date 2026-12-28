@@ -10,6 +10,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | --- | --- |
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| T3 Code missed a decision when I switched models | [Find the missing message and try a short recap](prompts/12-t3-code.md) |
 | One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
 | The tests passed, but did the agent add the one it promised? | [Try “keep going” on a three-file project](prompts/7-keep-going.md) |
 | Customer call to engineering ticket | [What did we promise for Friday?](prompts/9-friday.md) |
