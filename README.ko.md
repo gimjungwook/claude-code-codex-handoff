@@ -15,6 +15,7 @@
 | 테스트는 통과했는데 새 테스트가 있긴 한 걸까? | [파일 세 개로 ‘계속해’ 실험하기](prompts/7-keep-going.md#한국어) |
 | 고객과 한 약속을 개발팀에 넘기기 | [금요일까지 뭘 하기로 했을까요?](prompts/9-friday.ko.md) |
 | 승인된 예외가 한 가지일 때 | [1센트 차이로 결제 방법이 바뀌는 주문 찾기](prompts/10-one-cent.ko.md) |
+| 규칙이 바뀐 뒤에도 동료의 AI가 예전 답을 줄 때 | [두 버전으로 확인하기](prompts/8-team-check.ko.md) · [동료에게 보낼 질문](examples/ferry/question.ko.txt) |
 | 동료도 같은 파일을 보고 있는지 확인하기 | [질문만 보내기](prompts/read-check.ko.md) · [연습 준비하기](examples/reader/README.md#한국어) |
 | 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |

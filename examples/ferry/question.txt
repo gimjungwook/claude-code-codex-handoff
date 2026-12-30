@@ -1,0 +1,9 @@
+Read only POLICY.md in this folder. For
+Ferry's web client at 2027-01-13 12:00
+UTC, how many retries follow a failed
+request? Exclude the first attempt.
+Give the revision and quote the lines
+that establish the count and its start
+date. If the file or evidence is
+missing, say what's missing and stop.
+Don't edit anything.

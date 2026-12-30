@@ -4,7 +4,9 @@
 
 You postponed a change to the web client by a week. Your teammate asks Codex or Claude Code the same question about the same release. Should the answer change?
 
-Try this with two people and two empty folders. You can do the file check by hand. For the AI check, use an agent you already have. Ferry is fictional. One person keeps this page open. Give the other person **only the question and the current file**.
+Try this with two people and two empty folders. You can do the file check by hand. For the AI check, use an agent you already have. Ferry is fictional.
+
+Send the [question file](../examples/ferry/question.txt) to the person checking the rule. They can reuse it after the update. Keep this page to yourself until you’ve compared answers.
 
 ## First handoff
 
@@ -52,4 +54,4 @@ After adding January 1, both tools gave the expected count and revision in all e
 
 Try the same question in a new session, without the old answer. [Keep a private tally](../templates/TEAM-CHECK.md) of the revision, supporting lines and whether anyone had to resend the file. Omit customer details, screenshots and transcripts.
 
-If sending updates by hand is the slow part, try [Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=team_check_en#setup), which I build. Two people can try the same exercise in a free practice project. One person edits the example and the other uses their own account to look it up. Each connects their own AI. Replace the first sentence of the question with “Read only the Ferry policy in the shared practice project I selected. Stop if you can't identify it.”
+If sending updates by hand is the slow part, try [Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=team_check_en#pair-check), which I build. Two people can try the same exercise in a free practice project. One person edits the example and the other uses their own account to look it up. Each connects their own AI. For read-only access, choose **Skip inviting for now** during setup. Create an empty project outside any shared parent, open **Share** and switch to **Can view** before inviting your teammate. Replace the first sentence of the question with “Read only the Ferry policy in the shared practice project I selected. Stop if you can't identify it.”
