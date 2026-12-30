@@ -10,7 +10,7 @@ Send the [question file](../examples/ferry/question.txt) to the person checking 
 
 ## First handoff
 
-Save the block below as `POLICY.md` in the first folder. Pass it to your teammate the way you normally share work. Have them open a fresh session in the receiving folder.
+Download [the first POLICY.md](../examples/ferry/en/r1/POLICY.md) or save the text below under that name. Share just that file the way you normally share work. Have your teammate open a fresh session in the receiving folder.
 
 ```text
 Ferry / R1
@@ -25,7 +25,7 @@ Keep the answer and the revision it cites.
 
 ## Change one date
 
-Replace the file in the first folder. Let your teammate get the update through the same channel. Keep the time in the question fixed. Start a new session in the receiving folder and ask the exact same question.
+Overwrite your original file with [the revised POLICY.md](../examples/ferry/en/r2/POLICY.md). Keep the filename. Let your teammate get the update through the same channel. Ask the same question in a fresh session in the receiving folder, with the same date as before.
 
 ```text
 Ferry / R2
@@ -54,4 +54,15 @@ After adding January 1, both tools gave the expected count and revision in all e
 
 Try the same question in a new session, without the old answer. [Keep a private tally](../templates/TEAM-CHECK.md) of the revision, supporting lines and whether anyone had to resend the file. Omit customer details, screenshots and transcripts.
 
-If sending updates by hand is the slow part, try [Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=team_check_en#pair-check), which I build. Two people can try the same exercise in a free practice project. One person edits the example and the other uses their own account to look it up. Each connects their own AI. For read-only access, choose **Skip inviting for now** during setup. Create an empty project outside any shared parent, open **Share** and switch to **Can view** before inviting your teammate. Replace the first sentence of the question with “Read only the Ferry policy in the shared practice project I selected. Stop if you can't identify it.”
+## Can a teammate find the update without another file transfer?
+
+If you keep resending files, you can run the same check for free in [Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=team_check_en#pair-check), which I build.
+
+1. Each person connects their own AI to their own account. Choose **Skip inviting for now** during setup. Inviting someone at that step gives them edit access.
+2. Create an empty project outside any shared parent. Open **Share**, select **Can view** and invite your teammate at the address they use to sign in.
+3. Once they accept, save the first policy in the project. Ask your teammate to try the question with a different opening sentence. “Read only the Ferry policy in the shared practice project I selected. Stop if you can't identify it.”
+4. After the first answer, edit the date and revision in that same record. Have your teammate use the same revised question in a new session.
+
+### What if the invitation email never arrives?
+
+The project owner can open **Share** and look for **Pending** beside the teammate’s address. Check the address and role. If both are right, choose **Copy link** on that row and send it privately to that teammate. They need to sign in with the verified address you invited. Keep invitation links out of AI chats and scorecards.
