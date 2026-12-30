@@ -10,6 +10,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | --- | --- |
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| A teammate needs the decision on their phone | [Check what was decided and what’s still open](prompts/14-phone.md) |
 | My AI finds the note but my teammate’s AI can’t | [Check the account and project](#why-can-only-one-of-us-find-the-saved-note) |
 | The agent said “saved” but a new chat can’t find it | [Try a question that leaves out the answer](#did-the-ai-save-it) |
 | T3 Code missed a decision when I switched models | [Find the missing message and try a short recap](prompts/12-t3-code.md) |
