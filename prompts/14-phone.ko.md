@@ -8,7 +8,10 @@
 
 공유한 기록이 있으면 다른 도구에서도 해 볼 수 있어요. 여기서는 제가 만드는 메몰린을 쓸게요.
 
-1. 각자 무료 계정으로 시작하세요. 공유 폴더 밖에 **8번 승강장** 프로젝트를 새로 만드세요. 처음 설정할 때 초대하면 편집 권한이 생겨요. 그 단계는 건너뛰고 프로젝트의 **공유**에서 **보기** 권한으로 바꾼 뒤 동료를 초대하세요. [공유 순서 보기](https://memolyn.ai/ko/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=phone_share_ko#pair-check)
+1. 각자 무료 계정으로 시작하세요. 처음 설정할 때는 초대를 건너뛰세요. 공유 중인 프로젝트 밖에 **8번 승강장**을 새로 만들고 **팀원 초대**를 여세요. 동료의 이메일을 입력하고 **접근 권한**을 **편집 가능**에서 **보기 가능**으로 바꾼 뒤 **초대**를 누르세요. [공유 순서 보기](https://memolyn.ai/ko/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=phone_share_ko#pair-check)
+
+   **초대 메일이 안 왔나요?** 프로젝트를 만든 사람이 **팀원 초대**를 열어 보세요. **대기 중**인 줄에서 주소와 **보기 가능** 권한이 맞는지 확인하세요. 맞으면 **링크 복사**를 눌러 초대받은 동료에게만 보내세요. 동료는 초대받은 이메일을 인증한 계정으로 로그인하고 **초대 수락**을 누르면 돼요. 초대 링크는 AI 대화에 붙이지 마세요.
+
 2. 공식 목록에서 [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6afebd67a3ec8191b287b113266dfada) 또는 [Claude](https://claude.ai/directory/connectors/memolyn) 하나를 골라 메몰린을 연결하세요. 계정과 요청 권한을 확인하고 승인하세요.
 3. 시연에 쓸 소품을 하나 정하세요. 고른 이유는 동료가 짐작하기 어렵게 지어내세요. 아래 두 칸을 채워 AI에게 보내세요. 이 페이지는 동료에게 보여 주지 마세요.
 

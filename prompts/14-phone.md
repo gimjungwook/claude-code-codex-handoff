@@ -8,7 +8,10 @@ Your teammate is on the train and needs to know what to bring to a demo. They ca
 
 Use a fresh test project. The checklist works with any shared source. Here’s the path in Memolyn, which I build.
 
-1. Use two separate free accounts. Create a project called **Platform 8** outside any shared parent. Skip the invitation during setup. It grants edit access. In the project, choose **Share**, change **Can edit** to **Can view**, then invite your teammate. [See the sharing steps](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=phone_share_en#pair-check).
+1. Use separate free accounts. Skip the invitation during setup. Create **Platform 8** outside any shared project. Open **Share**, enter your teammate’s email, change **Can edit** to **Can view**, then choose **Invite**. [See the sharing steps](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=phone_share_en#pair-check).
+
+   **No invitation email?** Open **Share** and find the **Pending** row. Check the address and **Can view** access. If both match, choose **Copy link** and send it privately to that teammate. They sign in with the invited, verified email and choose **Accept invitation**. Keep the invitation link out of AI chats.
+
 2. Connect one app through its official listing, [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6afebd67a3ec8191b287b113266dfada) or [Claude](https://claude.ai/directory/connectors/memolyn). Check the account and the requested access before approving it.
 3. Pick a prop and invent a reason your teammate couldn’t guess. Replace both brackets below. Keep this page and the answer to yourself.
 
