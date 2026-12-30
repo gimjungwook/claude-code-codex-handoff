@@ -10,6 +10,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | --- | --- |
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| The agent said “saved” but a new chat can’t find it | [Try a question that leaves out the answer](#did-the-ai-save-it) |
 | T3 Code missed a decision when I switched models | [Find the missing message and try a short recap](prompts/12-t3-code.md) |
 | One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
 | The tests passed, but did the agent add the one it promised? | [Try “keep going” on a three-file project](prompts/7-keep-going.md) |
@@ -155,6 +156,18 @@ Want to see how matching files can still produce two different commits? Run [try
 - **Rules** Keep them in `AGENTS.md`. Codex reads it, and Claude Code 2.1.277 and later reads it when the project has no `CLAUDE.md`. If you have both files, put `@AGENTS.md` in `CLAUDE.md` so there's one copy to edit. Starters for both are in [templates](templates).
 - **Decisions** What you settle in one agent never reaches the other by itself. Keep a [decision log](templates/DECISIONS.md) that both can open, and mark an old entry Replaced when a new one takes over. [Check whether a teammate sees a revised policy](prompts/8-team-check.md).
 - **Edits** Let one agent write in a worktree at a time.
+
+## Did the AI save it?
+
+“Why did we move the box to shelf K?” gives away the shelf. Give the next chat just the box number and ask it to find the source.
+
+Open [the practice file](examples/box.html), choose **Download raw file**, then open it in your browser outside the agent’s working folder. It makes up a box number, a shelf and a reason for the move. The file works offline.
+
+1. Send the first prompt in an empty practice project your AI can write to. Open the entry yourself.
+2. Click **Save question (.txt)**. Give only that file to a teammate who can read the same project. Working alone? Try another AI or a fresh chat.
+3. Check the shelf, the reason and the original entry. If the answer is right but you can’t open the source, you still don’t know where it came from. Use the same question file tomorrow. Reloading the page generates a different example.
+
+Prefer to do it by hand? Use Kite below.
 
 ## When a file isn't enough
 
