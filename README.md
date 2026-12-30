@@ -10,6 +10,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | --- | --- |
 | Moving a project from Claude Code to Codex | [`/import` in Codex](#claude-code-to-codex), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
 | Moving a project from Codex to Claude Code | [`claude import codex`](#codex-to-claude-code), then [prompt 1](#1-ask-the-agent-youre-leaving-for-a-handoff) |
+| My AI finds the note but my teammate’s AI can’t | [Check the account and project](#why-can-only-one-of-us-find-the-saved-note) |
 | The agent said “saved” but a new chat can’t find it | [Try a question that leaves out the answer](#did-the-ai-save-it) |
 | T3 Code missed a decision when I switched models | [Find the missing message and try a short recap](prompts/12-t3-code.md) |
 | One agent hit its usage limit | [Carry on in the other one](#when-an-agent-hits-its-limit) |
@@ -165,7 +166,12 @@ Open [the practice file](examples/box.html), choose **Download raw file**, then 
 
 1. Send the first prompt in an empty practice project your AI can write to. Open the entry yourself.
 2. Click **Save question (.txt)**. Give only that file to a teammate who can read the same project. Working alone? Try another AI or a fresh chat.
-3. Check the shelf, the reason and the original entry. If the answer is right but you can’t open the source, you still don’t know where it came from. Use the same question file tomorrow. Reloading the page generates a different example.
+3. Check the shelf, the reason and the original entry. If the answer is right but you can’t open the source, you still don’t know where it came from. Keep the question file. Reloading the practice page changes the box.
+4. For a second run, choose **Download for tomorrow (.ics)**. Open the file in your calendar, check the time and save. Tomorrow, paste just the event description into a fresh chat. This sends no invitations.
+
+### Why can only one of us find the saved note?
+
+Ask your teammate to open the original entry in the app first. If they can’t, check which email received the invitation and whether they accepted it. If they can open it, check which project their AI selected in a fresh chat. Leave the shelf out of the question and keep their access at view only. [Try it with a viewer in Memolyn](https://memolyn.ai/teams?utm_source=github&utm_medium=referral&utm_campaign=handoff&utm_content=viewer_help_en#pair-check)
 
 Prefer to do it by hand? Use Kite below.
 

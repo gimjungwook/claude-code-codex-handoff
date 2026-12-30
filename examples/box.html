@@ -35,6 +35,10 @@ small,.hint,footer,.advice{font-size:14px;line-height:1.53;color:#474b48}
 #choices{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 10px}
 button[aria-pressed=true]{background:var(--ink);color:white}
 #result{font-weight:650;max-width:75ch}.advice{margin-top:7px;max-width:84ch}
+.next-check{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.next-check>div{flex:1 1 300px}.next-check .advice{margin-top:3px;font-size:15px}
+#calendar{background:var(--lemon)}#calendar:hover{background:var(--mint)}
+#saved:not(:empty){margin-top:12px;font-size:15px}
 footer{margin-top:18px;align-items:flex-start}footer span{max-width:61ch}a{color:var(--blue);font-weight:650;text-underline-offset:3px}
 @media(max-width:705px){main{padding:17px 15px 30px}article{padding:18px}.bar{padding:12px 16px}.steps{grid-template-columns:1fr}article+article{border-left:0;border-top:2px dashed #cac8bd}.hero{margin:23px 0}.brand{font-size:12px}.line{gap:9px}.actions button{flex:1 1 auto}.prompt{font-size:15px}}
 @media print{body{background:white}button,footer,#note{display:none}main{padding:0}.ticket{box-shadow:none}}
@@ -61,7 +65,10 @@ footer{margin-top:18px;align-items:flex-start}footer span{max-width:61ch}a{color
 <p role="status" id="note"></p>
 <section class="score">
 <h2 id="check"></h2><div id="choices"></div>
-<p id="result" aria-live="polite"></p><p class="advice" id="tomorrow"></p>
+<p id="result" aria-live="polite"></p><div class="next-check">
+<div><strong id="next"></strong><p class="advice" id="tomorrow"></p></div>
+<button type="button" id="calendar"></button>
+</div><p id="saved" role="status"></p>
 </section>
 <footer><span id="privacy"></span><a id="learn" rel="noreferrer noopener" target="_blank"></a></footer>
 <noscript>Open the file in a browser with JavaScript enabled. 자바스크립트를 켠 브라우저에서 파일을 여세요.</noscript>
@@ -92,8 +99,10 @@ function draw(){
   reader:t("Look up "+ref+" in the selected practice project. Which shelf is it on now, and why did it move? Show the source entry. If you can’t find it, say so. Don’t save or edit anything.","선택한 연습 프로젝트에서 "+ref+" 박스를 찾아줘. 지금 어느 선반에 있고 왜 옮겼어? 근거가 된 기록을 보여 줘. 못 찾으면 그렇게 말해 줘. 저장하거나 수정하지 마."),
   copy2:t("Copy question","질문 복사"),file:t("Save question (.txt)","질문 저장 (.txt)"),
   send:t("Try a second AI or a teammate with view access. Give them only this question. Keep this page open to check their answer.","다른 AI나 보기 권한이 있는 동료에게 질문만 보내세요. 답을 비교할 때까지 이 화면을 열어 두세요."),
-  check:t("What came back?","어떤 답이 왔나요?"),
-  tomorrow:t("Tomorrow, open the question file and try the same check in a fresh chat. Compare the answer to the original entry. Refreshing this page starts a new example.","내일 질문 파일을 열어 새 대화에서 한 번 더 물어보세요. 앱의 원본과 답을 비교하세요. 페이지를 새로 고치면 예시가 바뀝니다."),
+  saved:"",check:t("What came back?","어떤 답이 왔나요?"),
+  next:t("Will it still work tomorrow?","내일도 같은 답이 나올까요?"),
+  tomorrow:t("Save a five-minute calendar file for this time tomorrow. It includes just the question. Compare the answer with the original entry. Reloading this page changes the box.","내일 이 시간에 같은 질문으로 원본을 찾아보세요. 5분짜리 일정 파일에는 질문만 담겨요. 이 페이지를 새로 고치면 박스 번호가 바뀌어요."),
+  calendar:t("Download for tomorrow (.ics)","내일 일정 파일 받기 (.ics)"),
   privacy:t("This file runs offline. Only the question goes into the download. I build Memolyn. The optional guide opens its website.","이 파일은 오프라인에서 작동해요. 내려받는 파일에는 질문만 담겨요. 제가 만드는 메몰린에서 해 보려면 실습 안내를 열어 보세요."),
   learn:t("Try it with a teammate in Memolyn ↗","메몰린에서 동료와 실습하기 ↗")
  };
@@ -119,6 +128,49 @@ function draw(){
  }));
  $("result").textContent=outcomes[selected]||"";
 }
+// The question is the entire description. No project link, answer, attendees or alarms.
+function questionEvent(question, korean, now = new Date()) {
+  const start = new Date(now);
+  start.setDate(start.getDate() + 1);
+  start.setSeconds(0, 0);
+  const end = new Date(start.getTime() + 5 * 60000);
+  const stamp = d => d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const escapeText = s => s.replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/[;,]/g, "\\$&");
+  const encoder = new TextEncoder();
+  function fold(line) {
+    let out = "", size = 0;
+    for (const char of line) {
+      const n = encoder.encode(char).length;
+      if (size + n > 75) { out += "\r\n "; size = 1; }
+      out += char;
+      size += n;
+    }
+    return out;
+  }
+  const key = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join("");
+  return [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Memory Check//Question//EN",
+    "BEGIN:VEVENT", "UID:" + key + "@memory-check.invalid",
+    "DTSTAMP:" + stamp(now), "DTSTART:" + stamp(start), "DTEND:" + stamp(end),
+    "TRANSP:TRANSPARENT", "CLASS:PRIVATE",
+    "SUMMARY:" + (korean ? "새 대화에서 같은 질문 해 보기" : "Ask the same question in a fresh chat"),
+    "DESCRIPTION:" + escapeText(question),
+    "END:VEVENT", "END:VCALENDAR", ""
+  ].map(fold).join("\r\n");
+}
+function downloadQuestion(question, korean, file, status) {
+  const blob = new Blob([questionEvent(question, korean)], {type:"text/calendar;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = file + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  status.textContent = korean
+    ? "캘린더에서 파일을 열어 시간을 확인하고 저장하세요. 일정 설명란에 질문이 있어요."
+    : "Open the file in your calendar, check the time and save. The question is in the event description.";
+}
+
+$("calendar").onclick=()=>downloadQuestion($("reader").textContent, ko, ref+"-"+(ko?"ko":"en"), $("saved"));
 async function copy(id){
  const node=$(id);
  try{await navigator.clipboard.writeText(node.textContent);$("note").textContent=id==="reader"?t("Copied just the question.","질문만 복사했어요."):t("Note request copied.","저장 요청을 복사했어요.")}
