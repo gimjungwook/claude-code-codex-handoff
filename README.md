@@ -17,6 +17,7 @@ Import commands, handoff prompts, fill-in templates and a small script that chec
 | A proposed exception got approved | [Which orders changed? Try the one-cent test](prompts/10-one-cent.md) |
 | My teammate’s AI still quotes the old rule | [Try two revisions](prompts/8-team-check.md) or [send just the question](examples/ferry/question.txt) |
 | Did my teammate get the same file? | [Send just the question](prompts/read-check.md) or [set up the test](examples/reader/README.md) |
+| Two Git worktrees give different answers | [Check the decision on main and the experiment on A](prompts/13-worktrees.md) |
 | Handing over in the middle of a change | [HANDOFF.md](templates/HANDOFF.md) and [check_handoff.py](#check-that-your-changes-arrived) |
 | Using both on one project | [One set of rules](#using-both-on-one-project) and a [decision log](templates/DECISIONS.md) |
 | Will a fresh chat find the decision I just saved? | [Test it in one app](#when-a-file-isnt-enough) |

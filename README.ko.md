@@ -17,6 +17,7 @@
 | 승인된 예외가 한 가지일 때 | [1센트 차이로 결제 방법이 바뀌는 주문 찾기](prompts/10-one-cent.ko.md) |
 | 규칙이 바뀐 뒤에도 동료의 AI가 예전 답을 줄 때 | [두 버전으로 확인하기](prompts/8-team-check.ko.md) · [동료에게 보낼 질문](examples/ferry/question.ko.txt) |
 | 동료도 같은 파일을 보고 있는지 확인하기 | [질문만 보내기](prompts/read-check.ko.md) · [연습 준비하기](examples/reader/README.md#한국어) |
+| 두 작업 폴더에서 AI 답이 다를 때 | [Git 워크트리에서 확정한 규칙과 실험을 구별하기](prompts/13-worktrees.ko.md) |
 | 수정하던 중에 넘기기 | [HANDOFF.ko.md](templates/HANDOFF.ko.md)와 [check_handoff.py](#변경-사항이-넘어갔는지-확인하기) |
 | 한 프로젝트에서 둘 다 쓰기 | [규칙은 한 벌로](#한-프로젝트에서-둘-다-쓰기), 결정은 [결정 기록](templates/DECISIONS.ko.md)으로 |
 | 새 대화에서 방금 저장한 결정을 찾을 수 있을까? | [앱 하나로 확인하기](#파일로-부족해질-때) |
