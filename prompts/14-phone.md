@@ -13,12 +13,17 @@ Use a fresh test project. The checklist works with any shared source. Here’s t
 3. Pick a prop and invent a reason your teammate couldn’t guess. Replace both brackets below. Keep this page and the answer to yourself.
 
 ```text
-Use only the Memolyn project
-called Platform 8.
-If unsure, ask which project.
-Save this station demo decision.
-We chose [prop] because [reason].
-Show me the saved entry.
+In Memolyn, use only
+the project called
+Platform 8.
+If unsure, ask me
+which project.
+Save this decision.
+For the demo at
+the station,
+we chose [prop]
+because [reason].
+Show me the entry.
 ```
 
 Open the entry and check it. Leave the date out. Send your teammate **[this question page](14-reader.md)** on its own. They can copy the prompt on their phone. No repository checkout needed.

@@ -14,13 +14,18 @@ Review the permissions. If your organization has restricted the app, ask your ad
 ## Copy just the question
 
 ```text
-Search only Platform 8 in Memolyn.
-If unsure, ask which project.
-What did we pick for the demo?
-Why? When is the demo?
-Show me the original entry.
-Flag any gaps in the record.
-Don't save or change anything.
+In Memolyn, use only
+the project called
+Platform 8.
+If unsure, ask me
+which project.
+What did we pick
+for the station demo?
+Why that choice?
+When is the demo?
+Show me the entry.
+Flag missing facts.
+Don't write or edit.
 ```
 
 Open the source and compare it with the reply. Tell the sender which details you could verify. Keep the question for a fresh chat tomorrow.
