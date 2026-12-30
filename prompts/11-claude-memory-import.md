@@ -34,7 +34,7 @@ on the demo laptop
 because REASON.
 ```
 
-**When the entry appears**, ask the original question in a fresh chat.
+**When the entry appears**, ask the original question in a regular new chat with Memory on. [Incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats) and chats with Memory off skip what Claude already remembers.
 
 | Check | What to look for |
 | --- | --- |
